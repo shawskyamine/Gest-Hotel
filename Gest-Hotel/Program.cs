@@ -1,3 +1,8 @@
+using Gest_Hotel.Models;
+using Microsoft.EntityFrameworkCore;
+using Gest_Hotel.Data;
+using Microsoft.AspNetCore.Identity;
+
 namespace Gest_Hotel
 {
     public class Program
@@ -8,8 +13,13 @@ namespace Gest_Hotel
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+            builder.Services.AddDbContext<GestionHotelContext>(options=> options.UseSqlServer(builder.Configuration.GetConnectionString("gestionHotelContextConnection")));
+            builder.Services.AddDbContext<Gest_HotelContext>(options =>options.UseSqlServer(builder.Configuration.GetConnectionString("gestionHotelContextConnection")));
 
+            builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true).AddEntityFrameworkStores<Gest_HotelContext>();
+            builder.Services.AddRazorPages();
             var app = builder.Build();
+            app.MapRazorPages();
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
